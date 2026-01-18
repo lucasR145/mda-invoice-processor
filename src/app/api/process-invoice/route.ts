@@ -1,21 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 
+const WEBHOOK_URL = 'https://lucasr08.app.n8n.cloud/webhook/pdf-to-excel'
+
 export async function POST(request: NextRequest) {
-  const webhookUrl = process.env.N8N_WEBHOOK_URL
-
-  if (!webhookUrl) {
-    return NextResponse.json(
-      { success: false, error: 'Server configuration error', code: 'CONFIG_ERROR' },
-      { status: 500 }
-    )
-  }
-
   try {
     // Get the form data from the request
     const formData = await request.formData()
 
     // Forward to n8n webhook
-    const response = await fetch(webhookUrl, {
+    const response = await fetch(WEBHOOK_URL, {
       method: 'POST',
       body: formData,
     })
